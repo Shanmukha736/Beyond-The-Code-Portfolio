@@ -91,11 +91,13 @@ function EnergyPath() {
   const orbRef = useRef(null);
 
   const draggingRef = useRef(false);
+
   const currentProgressRef = useRef(0);
   const targetProgressRef = useRef(0);
 
   const samplesRef = useRef([]);
   const checkpointProgressRef = useRef([]);
+  const scrollStopsRef = useRef([]);
 
   const pointerPositionRef = useRef(null);
   const pointerFrameRef = useRef(null);
@@ -108,10 +110,11 @@ function EnergyPath() {
 
     if (!svg || !pathElement || !orb) return;
 
-    const totalLength = pathElement.getTotalLength();
+    /* ---------------------------------
+       1. SAMPLE THE SVG PATH ONCE
+    --------------------------------- */
 
-    // Sample the SVG path once.
-    // These cached points are reused during every drag.
+    const totalLength = pathElement.getTotalLength();
     const sampleCount = 450;
     const samples = [];
 
@@ -130,39 +133,173 @@ function EnergyPath() {
 
     samplesRef.current = samples;
 
-    // Find the progress value for each checkpoint once.
-    checkpointProgressRef.current = checkpoints.map((checkpoint) => {
-      let nearest = samples[0];
-      let smallestDistance = Infinity;
+    /* ---------------------------------
+       2. FIND CHECKPOINT PROGRESS
+    --------------------------------- */
 
-      for (const sample of samples) {
-        const dx = sample.x - checkpoint.x;
-        const dy = sample.y - checkpoint.y;
-        const distance = dx * dx + dy * dy;
+    checkpointProgressRef.current = checkpoints.map(
+      (checkpoint) => {
+        let nearest = samples[0];
+        let smallestDistance = Infinity;
 
-        if (distance < smallestDistance) {
-          smallestDistance = distance;
-          nearest = sample;
+        for (const sample of samples) {
+          const dx = sample.x - checkpoint.x;
+          const dy = sample.y - checkpoint.y;
+          const distance = dx * dx + dy * dy;
+
+          if (distance < smallestDistance) {
+            smallestDistance = distance;
+            nearest = sample;
+          }
+        }
+
+        return {
+          id: checkpoint.id,
+          progress: nearest.progress,
+        };
+      }
+    );
+
+    /* ---------------------------------
+       3. MAP ACTUAL SECTION POSITIONS
+          TO CHECKPOINT PROGRESS
+    --------------------------------- */
+
+    const updateScrollStops = () => {
+      const stops = [];
+
+      checkpoints.forEach((checkpoint, index) => {
+        const section = document.getElementById(checkpoint.id);
+        const checkpointData =
+          checkpointProgressRef.current[index];
+
+        if (!section || !checkpointData) return;
+
+        const sectionTop =
+          section.getBoundingClientRect().top + window.scrollY;
+
+        stops.push({
+          id: checkpoint.id,
+          scrollY: sectionTop,
+          progress: checkpointData.progress,
+        });
+      });
+
+      stops.sort((a, b) => a.scrollY - b.scrollY);
+
+      scrollStopsRef.current = stops;
+    };
+
+    /* ---------------------------------
+       4. CONVERT SCROLL POSITION
+          INTO PATH PROGRESS
+    --------------------------------- */
+
+    const getProgressFromScroll = (scrollY) => {
+      const stops = scrollStopsRef.current;
+
+      if (stops.length === 0) return 0;
+
+      if (scrollY <= stops[0].scrollY) {
+        return stops[0].progress;
+      }
+
+      const last = stops[stops.length - 1];
+
+      if (scrollY >= last.scrollY) {
+        return last.progress;
+      }
+
+      for (let i = 0; i < stops.length - 1; i++) {
+        const start = stops[i];
+        const end = stops[i + 1];
+
+        if (
+          scrollY >= start.scrollY &&
+          scrollY <= end.scrollY
+        ) {
+          const distance = end.scrollY - start.scrollY;
+
+          const amount =
+            distance <= 0
+              ? 0
+              : (scrollY - start.scrollY) / distance;
+
+          return (
+            start.progress +
+            (end.progress - start.progress) * amount
+          );
         }
       }
 
-      return {
-        id: checkpoint.id,
-        progress: nearest.progress,
-      };
-    });
+      return last.progress;
+    };
 
-    // Convert a progress value into a point on the cached path.
+    /* ---------------------------------
+       5. CONVERT PATH PROGRESS
+          INTO PAGE SCROLL POSITION
+    --------------------------------- */
+
+    const getScrollFromProgress = (progress) => {
+      const stops = scrollStopsRef.current;
+
+      if (stops.length === 0) return 0;
+
+      if (progress <= stops[0].progress) {
+        return stops[0].scrollY;
+      }
+
+      const last = stops[stops.length - 1];
+
+      if (progress >= last.progress) {
+        return last.scrollY;
+      }
+
+      for (let i = 0; i < stops.length - 1; i++) {
+        const start = stops[i];
+        const end = stops[i + 1];
+
+        if (
+          progress >= start.progress &&
+          progress <= end.progress
+        ) {
+          const distance = end.progress - start.progress;
+
+          const amount =
+            distance <= 0
+              ? 0
+              : (progress - start.progress) / distance;
+
+          return (
+            start.scrollY +
+            (end.scrollY - start.scrollY) * amount
+          );
+        }
+      }
+
+      return last.scrollY;
+    };
+
+    /* ---------------------------------
+       6. GET A POINT ON THE CACHED PATH
+    --------------------------------- */
+
     const getPointAtProgress = (progress) => {
-      const index = Math.min(
-        Math.round(progress * sampleCount),
-        sampleCount
+      const index = Math.max(
+        0,
+        Math.min(
+          Math.round(progress * sampleCount),
+          sampleCount
+        )
       );
 
       return samples[index];
     };
 
-    // Move the orb without changing the page scroll position.
+    /* ---------------------------------
+       7. RENDER THE ORB
+    --------------------------------- */
+
     const renderOrb = (progress) => {
       const point = getPointAtProgress(progress);
 
@@ -174,7 +311,10 @@ function EnergyPath() {
       );
     };
 
-    // Convert pointer coordinates into SVG coordinates.
+    /* ---------------------------------
+       8. CONVERT POINTER TO SVG SPACE
+    --------------------------------- */
+
     const getSVGPoint = (event) => {
       const matrix = svg.getScreenCTM();
 
@@ -188,7 +328,10 @@ function EnergyPath() {
       return point.matrixTransform(matrix.inverse());
     };
 
-    // Find the nearest cached path point.
+    /* ---------------------------------
+       9. FIND NEAREST PATH PROGRESS
+    --------------------------------- */
+
     const getNearestProgress = (pointer) => {
       const cachedSamples = samplesRef.current;
 
@@ -209,36 +352,28 @@ function EnergyPath() {
       return nearestProgress;
     };
 
-    // Keep the original scroll-following behaviour.
+    /* ---------------------------------
+       10. SCROLL -> ORB SYNCHRONIZATION
+    --------------------------------- */
+
     const updateTargetFromScroll = () => {
       if (draggingRef.current) return;
 
-      const contactSection = document.getElementById("contact");
-
-      if (!contactSection) return;
-
-      const maxScroll =
-        document.documentElement.scrollHeight - window.innerHeight;
-
-      const contactScrollPosition = Math.min(
-        contactSection.offsetTop - window.innerHeight * 0.35,
-        maxScroll
-      );
-
       targetProgressRef.current =
-        contactScrollPosition <= 0
-          ? 0
-          : Math.max(
-              0,
-              Math.min(window.scrollY / contactScrollPosition, 1)
-            );
+        getProgressFromScroll(window.scrollY);
     };
 
-    // Process pointer movement at most once per animation frame.
+    /* ---------------------------------
+       11. DRAG -> SCROLL SYNCHRONIZATION
+    --------------------------------- */
+
     const processPointerMovement = () => {
       pointerFrameRef.current = null;
 
-      if (!draggingRef.current || !pointerPositionRef.current) {
+      if (
+        !draggingRef.current ||
+        !pointerPositionRef.current
+      ) {
         return;
       }
 
@@ -247,22 +382,46 @@ function EnergyPath() {
       );
 
       targetProgressRef.current = progress;
+
+      // Move the left-side page content with the orb.
+      const scrollPosition = getScrollFromProgress(progress);
+
+      window.scrollTo({
+        top: scrollPosition,
+        behavior: "auto",
+      });
     };
+
+    /* ---------------------------------
+       12. POINTER DOWN
+    --------------------------------- */
 
     const handlePointerDown = (event) => {
       event.preventDefault();
 
       draggingRef.current = true;
+
       pointerPositionRef.current = getSVGPoint(event);
 
       event.currentTarget.setPointerCapture(event.pointerId);
 
       if (pointerPositionRef.current) {
-        targetProgressRef.current = getNearestProgress(
+        const progress = getNearestProgress(
           pointerPositionRef.current
         );
+
+        targetProgressRef.current = progress;
+
+        window.scrollTo({
+          top: getScrollFromProgress(progress),
+          behavior: "auto",
+        });
       }
     };
+
+    /* ---------------------------------
+       13. POINTER MOVE
+    --------------------------------- */
 
     const handlePointerMove = (event) => {
       if (!draggingRef.current) return;
@@ -276,32 +435,44 @@ function EnergyPath() {
       }
     };
 
+    /* ---------------------------------
+       14. POINTER UP
+    --------------------------------- */
+
     const handlePointerUp = (event) => {
       if (!draggingRef.current) return;
 
-      // Process the final pointer position before releasing.
+      // Process the final pointer position.
       if (pointerPositionRef.current) {
-        targetProgressRef.current = getNearestProgress(
+        const progress = getNearestProgress(
           pointerPositionRef.current
         );
-      }
 
-      draggingRef.current = false;
-      pointerPositionRef.current = null;
+        targetProgressRef.current = progress;
+
+        window.scrollTo({
+          top: getScrollFromProgress(progress),
+          behavior: "auto",
+        });
+      }
 
       if (pointerFrameRef.current !== null) {
         cancelAnimationFrame(pointerFrameRef.current);
         pointerFrameRef.current = null;
       }
 
+      draggingRef.current = false;
+      pointerPositionRef.current = null;
+
       if (orb.hasPointerCapture(event.pointerId)) {
         orb.releasePointerCapture(event.pointerId);
       }
 
-      // Snap to the closest checkpoint.
+      /* Snap only when released close to a checkpoint. */
+
       const currentProgress = targetProgressRef.current;
 
-      let nearestCheckpoint = checkpointProgressRef.current[0];
+      let nearestCheckpoint = null;
       let smallestDifference = Infinity;
 
       for (const checkpoint of checkpointProgressRef.current) {
@@ -315,36 +486,48 @@ function EnergyPath() {
         }
       }
 
-      targetProgressRef.current = nearestCheckpoint.progress;
+      // Small threshold prevents distant checkpoint jumps.
+      const snapThreshold = 0.035;
 
-      // Navigate only after the drag is released.
-      const destination = document.getElementById(
-        nearestCheckpoint.id
-      );
+      if (
+        nearestCheckpoint &&
+        smallestDifference <= snapThreshold
+      ) {
+        targetProgressRef.current = nearestCheckpoint.progress;
 
-      if (destination) {
-        destination.scrollIntoView({
+        const destinationScroll = getScrollFromProgress(
+          nearestCheckpoint.progress
+        );
+
+        window.scrollTo({
+          top: destinationScroll,
           behavior: "smooth",
-          block: "start",
         });
       }
     };
 
+    /* ---------------------------------
+       15. POINTER CANCEL
+    --------------------------------- */
+
     const handlePointerCancel = () => {
       if (!draggingRef.current) return;
-
-      draggingRef.current = false;
-      pointerPositionRef.current = null;
 
       if (pointerFrameRef.current !== null) {
         cancelAnimationFrame(pointerFrameRef.current);
         pointerFrameRef.current = null;
       }
 
+      draggingRef.current = false;
+      pointerPositionRef.current = null;
+
       updateTargetFromScroll();
     };
 
-    // Smooth animation loop.
+    /* ---------------------------------
+       16. SMOOTH ORB ANIMATION
+    --------------------------------- */
+
     const animateOrb = () => {
       const current = currentProgressRef.current;
       const target = targetProgressRef.current;
@@ -358,17 +541,35 @@ function EnergyPath() {
       }
 
       currentProgressRef.current = next;
+
       renderOrb(next);
 
       animationFrameRef.current =
         requestAnimationFrame(animateOrb);
     };
 
+    /* ---------------------------------
+       17. RESIZE HANDLING
+    --------------------------------- */
+
     const handleResize = () => {
+      updateScrollStops();
       updateTargetFromScroll();
     };
 
-    updateTargetFromScroll();
+    /* ---------------------------------
+       18. INITIALIZATION
+    --------------------------------- */
+
+    updateScrollStops();
+
+    currentProgressRef.current =
+      getProgressFromScroll(window.scrollY);
+
+    targetProgressRef.current =
+      currentProgressRef.current;
+
+    renderOrb(currentProgressRef.current);
 
     orb.addEventListener("pointerdown", handlePointerDown);
     orb.addEventListener("pointermove", handlePointerMove);
@@ -385,6 +586,10 @@ function EnergyPath() {
 
     animationFrameRef.current =
       requestAnimationFrame(animateOrb);
+
+    /* ---------------------------------
+       19. CLEANUP
+    --------------------------------- */
 
     return () => {
       orb.removeEventListener("pointerdown", handlePointerDown);
@@ -469,6 +674,7 @@ function EnergyPath() {
         </defs>
 
         {/* Layer 1: Ambient atmosphere */}
+
         <path
           d={PATH_DATA}
           fill="none"
@@ -481,6 +687,7 @@ function EnergyPath() {
         />
 
         {/* Layer 2: Broad soft energy glow */}
+
         <path
           d={PATH_DATA}
           fill="none"
@@ -493,6 +700,7 @@ function EnergyPath() {
         />
 
         {/* Layer 3: Defined luminous edge */}
+
         <path
           d={PATH_DATA}
           fill="none"
@@ -504,6 +712,7 @@ function EnergyPath() {
         />
 
         {/* Layer 4: Dark separation underneath core */}
+
         <path
           d={PATH_DATA}
           fill="none"
@@ -514,6 +723,7 @@ function EnergyPath() {
         />
 
         {/* Layer 5: Clean central energy line */}
+
         <path
           ref={pathRef}
           className="journey-track"
@@ -526,6 +736,7 @@ function EnergyPath() {
         />
 
         {/* Checkpoints */}
+
         {checkpoints.map((point) => (
           <a
             key={point.id}
@@ -586,12 +797,14 @@ function EnergyPath() {
         ))}
 
         {/* Draggable energy orb */}
+
         <g
           ref={orbRef}
           className="energy-orb"
           aria-label="Drag the energy orb to navigate the portfolio"
         >
           {/* Larger invisible interaction area */}
+
           <circle
             cx="350"
             cy="855"
@@ -661,9 +874,11 @@ function App() {
       </header>
 
       {/* Fixed pathway */}
+
       <EnergyPath />
 
       {/* Hero section */}
+
       <section className="hero" id="home">
         <div className="hero-copy">
           <span className="eyebrow">PORTFOLIO</span>
@@ -698,6 +913,7 @@ function App() {
       </section>
 
       {/* Portfolio sections */}
+
       <div className="section-placeholders">
         {checkpoints.slice(1).map((point, index) => (
           <section id={point.id} key={point.id}>
