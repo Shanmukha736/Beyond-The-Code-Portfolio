@@ -1,0 +1,471 @@
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap");
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #030303;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #030303;
+  color: #f7f7f7;
+  font-family: "DM Sans", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* HEADER */
+
+.site-header {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 82px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px 5%;
+}
+
+.wordmark {
+  position: absolute;
+  left: 5%;
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.site-header nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 3.1vw, 54px);
+}
+
+.site-header nav a {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  transition: opacity 0.3s;
+}
+
+.site-header nav a:hover {
+  opacity: 0.55;
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  height: 100svh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+  padding: 105px 4.2% 55px;
+  background: #030303;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  grid-column: 1;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 174px;
+  padding: 9px 22px;
+  border: 1px solid white;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.32em;
+}
+
+.hero h1 {
+  margin: 26px 0 22px;
+  color: #f7f6f4;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(66px, 6.2vw, 104px);
+  font-weight: 600;
+  letter-spacing: -0.065em;
+  line-height: 0.93;
+}
+
+.title-rule {
+  display: block;
+  width: 74px;
+  height: 2px;
+  background: white;
+  margin: 25px 0 22px;
+}
+
+.hero-description {
+  max-width: 440px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(16px, 1.35vw, 21px);
+  line-height: 1.55;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 34px;
+}
+
+.button {
+  min-height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 0 23px;
+  border: 1px solid white;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button-primary {
+  min-width: 220px;
+  color: #090909;
+  background: #f7f7f7;
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.14);
+}
+
+.button-primary:hover {
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.3);
+}
+
+.button-secondary {
+  min-width: 130px;
+  color: white;
+  background: transparent;
+}
+
+.button-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* FIXED ENERGY PATH */
+
+.path-stage {
+  position: fixed;
+  z-index: 1;
+  inset: 0 0 0 35%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.energy-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* CHECKPOINTS */
+
+.path-checkpoint {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.checkpoint-stem-outline {
+  stroke: #030303;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.checkpoint-stem {
+  stroke: #ffffff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.8));
+}
+
+.checkpoint-stem-outline-home {
+  stroke-width: 7;
+}
+
+.checkpoint-stem-home {
+  stroke-width: 2;
+}
+
+.checkpoint-ring {
+  fill: #030303;
+  stroke: rgba(255, 255, 255, 0.65);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.4));
+}
+
+.checkpoint-dot {
+  fill: #ffffff;
+  filter:
+    drop-shadow(0 0 4px #ffffff)
+    drop-shadow(0 0 9px rgba(255, 255, 255, 0.8));
+  transition: r 0.25s ease;
+}
+
+.path-checkpoint:hover .checkpoint-dot {
+  r: 6;
+}
+
+.path-checkpoint text {
+  fill: #f5f3f0;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 29px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: #030303;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  transition: fill 0.25s ease;
+}
+
+.path-checkpoint:hover text {
+  fill: #ffffff;
+}
+
+/* ENERGY ORB */
+
+.energy-orb {
+  pointer-events: all;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+
+.energy-orb:active {
+  cursor: grabbing;
+}
+
+.orb-outer-glow {
+  fill: #ffffff;
+  opacity: 0.7;
+  filter: blur(13px);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbAura 3s ease-in-out infinite;
+}
+
+.orb-outline {
+  fill: #08090b;
+  stroke: rgba(255, 255, 255, 0.8);
+  stroke-width: 1.5;
+  filter: drop-shadow(0 0 7px #ffffff);
+}
+
+.orb-core {
+  filter:
+    drop-shadow(0 0 6px #ffffff)
+    drop-shadow(0 0 14px rgba(255, 255, 255, 0.9));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: orbPulse 3s ease-in-out infinite;
+}
+
+@keyframes orbPulse {
+  0%, 100% {
+    transform: scale(0.94);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes orbAura {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 0.85;
+    transform: scale(1.12);
+  }
+}
+
+/* PORTFOLIO SECTIONS */
+
+.section-placeholders {
+  position: relative;
+  z-index: 2;
+  width: 43%;
+  background: transparent;
+}
+
+.section-placeholders section {
+  height: 100svh;
+  min-height: 100svh;
+  padding: 100px 9vw 100px 4.2vw;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  scroll-margin-top: 0;
+  background: #030303;
+}
+
+.section-placeholders section span {
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+
+.section-placeholders h2 {
+  margin: 18px 0 0;
+  font: 500 clamp(38px, 4.2vw, 58px)/1.05
+    "Playfair Display", Georgia, serif;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .site-header {
+    justify-content: flex-end;
+    padding-inline: 5%;
+  }
+
+  .site-header nav {
+    gap: 18px;
+  }
+
+  .site-header nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    height: 100svh;
+    min-height: 100svh;
+    grid-template-columns: 1fr;
+    padding: 130px 6% 50px;
+    align-items: center;
+  }
+
+  .hero-copy {
+    max-width: 520px;
+  }
+
+  .hero h1 {
+    font-size: clamp(64px, 11vw, 88px);
+  }
+
+  .path-stage {
+    inset: 0 -15% 0 65%;
+    opacity: 0.95;
+  }
+
+  .section-placeholders {
+    width: 48%;
+  }
+
+  .section-placeholders section {
+    height: 100svh;
+    min-height: 100svh;
+    padding: 80px 6vw;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    min-height: 72px;
+    justify-content: center;
+    padding: 14px 12px;
+  }
+
+  .wordmark {
+    display: none;
+  }
+
+  .site-header nav {
+    width: 100%;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .site-header nav a {
+    font-size: 10px;
+  }
+
+  .hero {
+    height: 100svh;
+    min-height: 100svh;
+    padding: 125px 22px 35px;
+  }
+
+  .eyebrow {
+    min-width: 145px;
+    font-size: 10px;
+  }
+
+  .hero h1 {
+    font-size: clamp(55px, 15vw, 76px);
+  }
+
+  .hero-description {
+    max-width: 330px;
+    font-size: 15px;
+  }
+
+  .hero-actions {
+    gap: 10px;
+    margin-top: 24px;
+  }
+
+  .button {
+    min-height: 48px;
+    padding-inline: 15px;
+    font-size: 13px;
+  }
+
+  .button-primary {
+    min-width: 185px;
+  }
+
+  .path-stage {
+    position: fixed;
+    z-index: 1;
+    inset: 0 1% 0 72%;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .path-checkpoint text {
+    font-size: 34px;
+  }
+
+  .section-placeholders {
+    position: relative;
+    z-index: 2;
+    width: 45%;
+    background: transparent;
+  }
+
+  .section-placeholders section {
+    height: 100svh;
+    min-height: 100svh;
+    padding: 80px 26px;
+    background: rgba(3, 3, 3, 0.94);
+  }
+}
