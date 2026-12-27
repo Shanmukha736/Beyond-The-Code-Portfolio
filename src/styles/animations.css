@@ -1,0 +1,87 @@
+/* ==========================================================================
+   BEYOND THE CODE — ANIMATIONS
+   Subtle, restrained, cinematic motion respecting prefers-reduced-motion
+   ========================================================================== */
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pathFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ruleExpand {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ambientPulse {
+  0%,
+  100% {
+    opacity: 0.86;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes energyStreamDash {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -1200;
+  }
+}
+
+.reveal-hero-1 {
+  animation: heroFadeUp var(--duration-slow) var(--ease-cinematic) 0.06s both;
+}
+
+.reveal-hero-2 {
+  animation: heroFadeUp var(--duration-slow) var(--ease-cinematic) 0.16s both;
+}
+
+.reveal-hero-rule {
+  transform-origin: left center;
+  animation: ruleExpand 780ms var(--ease-cinematic) 0.3s both;
+}
+
+.reveal-hero-3 {
+  animation: heroFadeUp var(--duration-slow) var(--ease-cinematic) 0.38s both;
+}
+
+.reveal-hero-4 {
+  animation: heroFadeUp var(--duration-slow) var(--ease-cinematic) 0.5s both;
+}
+
+.reveal-path {
+  animation: pathFadeIn 1.15s var(--ease-cinematic) 0.1s both;
+}
+
+.energy-pulse {
+  animation: ambientPulse 4.6s ease-in-out infinite;
+}
+
+.energy-flow-sheen {
+  animation: energyStreamDash 14s linear infinite;
+}
