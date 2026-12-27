@@ -1,88 +1,130 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useRef, useState } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { EffectCoverflow, A11y } from "swiper/modules";
 
-function wrappedOffset(itemIndex, activeIndex, total) {
-  let offset = itemIndex - activeIndex;
-  if (offset > total / 2) offset -= total;
-  if (offset < -total / 2) offset += total;
-  return offset;
+import "swiper/css";
+import "swiper/css/effect-coverflow";
+
+function circularDistance(index, activeIndex, total) {
+  const direct = Math.abs(index - activeIndex);
+  return total > 0 ? Math.min(direct, total - direct) : direct;
 }
 
 export function ContentCarousel({ items = [], renderItem, label = "content" }) {
+  const swiperRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
 
-  const move = useCallback((step) => {
-    if (items.length < 2) return;
-    setDirection(step);
-    setActiveIndex((current) => (current + step + items.length) % items.length);
-  }, [items.length]);
+  const syncActiveSlide = useCallback((swiper) => {
+    if (!swiper || swiper.destroyed) return;
+    setActiveIndex(swiper.realIndex ?? swiper.activeIndex ?? 0);
+  }, []);
 
-  const select = useCallback((next) => {
-    if (next === activeIndex) return;
-    const forward = (next - activeIndex + items.length) % items.length;
-    setDirection(forward <= items.length / 2 ? 1 : -1);
-    setActiveIndex(next);
-  }, [activeIndex, items.length]);
+  const goTo = useCallback((index) => {
+    const swiper = swiperRef.current;
+    if (!swiper || swiper.destroyed) return;
 
-  const slides = useMemo(() => items.map((item, itemIndex) => {
-    const offset = wrappedOffset(itemIndex, activeIndex, items.length);
-    const distance = Math.abs(offset);
-    const isActive = offset === 0;
-    const visible = distance <= 1;
-
-    return {
-      item,
-      itemIndex,
-      offset,
-      isActive,
-      style: {
-        transform: isActive
-          ? "translate3d(-50%, -50%, 100px) rotateY(0deg) scale(1)"
-          : `translate3d(calc(-50% + ${offset * 105}%), -50%, -135px) rotateY(${-Math.sign(offset) * 29}deg) scale(.78)`,
-        opacity: isActive ? 1 : visible ? .58 : 0,
-        zIndex: isActive ? 10 : 5,
-        visibility: visible ? "visible" : "hidden",
-        pointerEvents: isActive ? "auto" : "none",
-        filter: isActive ? "none" : "brightness(.48) saturate(.72)",
-      },
-    };
-  }), [items, activeIndex]);
+    if (swiper.params.loop && typeof swiper.slideToLoop === "function") {
+      swiper.slideToLoop(index);
+    } else {
+      swiper.slideTo(index);
+    }
+  }, []);
 
   if (!items.length) return null;
 
+  const canNavigate = items.length > 1;
+  const shouldLoop = items.length > 2;
+
   return (
     <div className="liquid-carousel" aria-label={`${label} carousel`}>
-      <div className="liquid-carousel__stage" aria-live="polite">
-        {slides.map(({ item, itemIndex, offset, isActive, style }) => (
-          <div
-            key={itemIndex}
-            className={`liquid-carousel__slide ${isActive ? "is-active" : "is-side"}`}
-            data-direction={direction}
-            style={style}
-            aria-hidden={!isActive}
-            inert={!isActive}
-          >
-            {renderItem(item, itemIndex, !isActive)}
-          </div>
-        ))}
-      </div>
+      <Swiper
+        className="liquid-carousel__swiper"
+        modules={[EffectCoverflow, A11y]}
+        effect="coverflow"
+        centeredSlides
+        slidesPerView="auto"
+        grabCursor={canNavigate}
+        loop={shouldLoop}
+        speed={900}
+        watchSlidesProgress
+        preventClicks={false}
+        preventClicksPropagation={false}
+        observer
+        observeParents
+        coverflowEffect={{
+          rotate: 34,
+          stretch: 0,
+          depth: 190,
+          modifier: 1.15,
+          scale: 0.84,
+          slideShadows: false,
+        }}
+        onSwiper={(swiper) => {
+          swiperRef.current = swiper;
+          syncActiveSlide(swiper);
+        }}
+        onSlideChange={syncActiveSlide}
+        onBeforeDestroy={() => {
+          swiperRef.current = null;
+        }}
+        aria-live="polite"
+      >
+        {items.map((item, index) => {
+          const isActive = index === activeIndex;
+          const isPreview = !isActive && circularDistance(index, activeIndex, items.length) === 1;
 
-      {items.length > 1 && (
+          return (
+            <SwiperSlide key={`${label}-${index}`}>
+              <div
+                className={`liquid-carousel__slide-content ${isActive ? "is-active" : "is-preview"}`}
+                aria-hidden={!isActive}
+                inert={!isActive}
+              >
+                {renderItem(item, index, isPreview)}
+              </div>
+            </SwiperSlide>
+          );
+        })}
+      </Swiper>
+
+      {canNavigate && (
         <>
-          <button className="liquid-carousel__arrow liquid-carousel__arrow--prev" type="button"
-            onClick={() => move(-1)} aria-label={`Previous ${label}`}><span aria-hidden="true">‹</span></button>
-          <button className="liquid-carousel__arrow liquid-carousel__arrow--next" type="button"
-            onClick={() => move(1)} aria-label={`Next ${label}`}><span aria-hidden="true">›</span></button>
+          <button
+            className="liquid-carousel__arrow liquid-carousel__arrow--prev"
+            type="button"
+            onClick={() => swiperRef.current?.slidePrev()}
+            aria-label={`Previous ${label}`}
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+          <button
+            className="liquid-carousel__arrow liquid-carousel__arrow--next"
+            type="button"
+            onClick={() => swiperRef.current?.slideNext()}
+            aria-label={`Next ${label}`}
+          >
+            <span aria-hidden="true">›</span>
+          </button>
+
           <div className="liquid-carousel__pagination" aria-label={`${label} position`}>
-            {items.map((_, dot) => <button key={dot} type="button"
-              className={dot === activeIndex ? "is-active" : ""}
-              onClick={() => select(dot)} aria-label={`Show ${label} ${dot + 1}`}
-              aria-current={dot === activeIndex ? "true" : undefined} />)}
+            {items.map((_, index) => (
+              <button
+                key={index}
+                type="button"
+                className={index === activeIndex ? "is-active" : ""}
+                onClick={() => goTo(index)}
+                aria-label={`Show ${label} ${index + 1}`}
+                aria-current={index === activeIndex ? "true" : undefined}
+              />
+            ))}
           </div>
         </>
       )}
-      <div className="liquid-carousel__count">
-        {String(activeIndex + 1).padStart(2, "0")} <span>/</span> {String(items.length).padStart(2, "0")}
+
+      <div className="liquid-carousel__count" aria-live="off">
+        {String(activeIndex + 1).padStart(2, "0")}
+        <span>/</span>
+        {String(items.length).padStart(2, "0")}
       </div>
     </div>
   );
