@@ -5,7 +5,7 @@ import { ContentCarousel } from "./ContentCarousel";
 export function Projects() {
   return <section id="projects" className="portfolio-section" aria-labelledby="projects-heading">
     <div className="portfolio-section__inner">
-      <Reveal className="section-header"><div className="section-eyebrow">04 / 07</div><h2 id="projects-heading" className="section-heading">Selected Works</h2><div className="section-rule" aria-hidden="true" /></Reveal>
+      <Reveal className="section-header"><h2 id="projects-heading" className="section-heading">Selected Works</h2><div className="section-rule" aria-hidden="true" /></Reveal>
       <ContentCarousel items={projects} label="project" renderItem={(project, idx, preview) => <article className={`liquid-glass-card project-showcase ${preview ? "is-preview" : ""}`}>
         <div className="liquid-glass-card__shine" aria-hidden="true" />
         <div className="project-showcase__top"><span className="project-showcase__index">{String(idx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>{!preview && (project.github || project.live) && <a className="project-showcase__external" href={project.live || project.github} target="_blank" rel="noreferrer" aria-label="Open project">↗</a>}</div>

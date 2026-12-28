@@ -1,131 +1,64 @@
-import { useCallback, useRef, useState } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { EffectCoverflow, A11y } from "swiper/modules";
-
-import "swiper/css";
-import "swiper/css/effect-coverflow";
-
-function circularDistance(index, activeIndex, total) {
-  const direct = Math.abs(index - activeIndex);
-  return total > 0 ? Math.min(direct, total - direct) : direct;
-}
+import { useCallback, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
 export function ContentCarousel({ items = [], renderItem, label = "content" }) {
-  const swiperRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const reduceMotion = useReducedMotion();
+  const total = items.length;
 
-  const syncActiveSlide = useCallback((swiper) => {
-    if (!swiper || swiper.destroyed) return;
-    setActiveIndex(swiper.realIndex ?? swiper.activeIndex ?? 0);
-  }, []);
+  const goTo = useCallback((next, dir) => {
+    if (total < 2) return;
+    setDirection(dir);
+    setActiveIndex((next + total) % total);
+  }, [total]);
 
-  const goTo = useCallback((index) => {
-    const swiper = swiperRef.current;
-    if (!swiper || swiper.destroyed) return;
-
-    if (swiper.params.loop && typeof swiper.slideToLoop === "function") {
-      swiper.slideToLoop(index);
-    } else {
-      swiper.slideTo(index);
+  const swipeAway = (event, info) => {
+    const threshold = 75;
+    if (Math.abs(info.offset.x) > threshold || Math.abs(info.velocity.x) > 550) {
+      goTo(activeIndex + (info.offset.x < 0 ? 1 : -1), info.offset.x < 0 ? 1 : -1);
     }
-  }, []);
+  };
 
-  if (!items.length) return null;
-
-  const canNavigate = items.length > 1;
-  const shouldLoop = items.length > 2;
+  if (!total) return null;
+  const nextIndex = (activeIndex + 1) % total;
+  const thirdIndex = (activeIndex + 2) % total;
 
   return (
-    <div className="liquid-carousel" aria-label={`${label} carousel`}>
-      <Swiper
-        className="liquid-carousel__swiper"
-        modules={[EffectCoverflow, A11y]}
-        effect="coverflow"
-        centeredSlides
-        slidesPerView="auto"
-        grabCursor={canNavigate}
-        loop={shouldLoop}
-        speed={900}
-        watchSlidesProgress
-        preventClicks={false}
-        preventClicksPropagation={false}
-        observer
-        observeParents
-        coverflowEffect={{
-          rotate: 34,
-          stretch: 0,
-          depth: 190,
-          modifier: 1.15,
-          scale: 0.84,
-          slideShadows: false,
-        }}
-        onSwiper={(swiper) => {
-          swiperRef.current = swiper;
-          syncActiveSlide(swiper);
-        }}
-        onSlideChange={syncActiveSlide}
-        onBeforeDestroy={() => {
-          swiperRef.current = null;
-        }}
-        aria-live="polite"
-      >
-        {items.map((item, index) => {
-          const isActive = index === activeIndex;
-          const isPreview = !isActive && circularDistance(index, activeIndex, items.length) === 1;
-
-          return (
-            <SwiperSlide key={`${label}-${index}`}>
-              <div
-                className={`liquid-carousel__slide-content ${isActive ? "is-active" : "is-preview"}`}
-                aria-hidden={!isActive}
-                inert={!isActive}
-              >
-                {renderItem(item, index, isPreview)}
-              </div>
-            </SwiperSlide>
-          );
-        })}
-      </Swiper>
-
-      {canNavigate && (
-        <>
-          <button
-            className="liquid-carousel__arrow liquid-carousel__arrow--prev"
-            type="button"
-            onClick={() => swiperRef.current?.slidePrev()}
-            aria-label={`Previous ${label}`}
+    <div className="liquid-carousel swipe-stack" aria-label={`${label} card stack`}>
+      <div className="liquid-carousel__stage swipe-stack__stage">
+        {total > 2 && <motion.div className="swipe-stack__back swipe-stack__back--third" key={`third-${thirdIndex}`} animate={{ y: 27, scale: .925 }} transition={{ duration: reduceMotion ? 0 : .45 }} aria-hidden="true">{renderItem(items[thirdIndex], thirdIndex, true)}</motion.div>}
+        {total > 1 && <motion.div className="swipe-stack__back swipe-stack__back--second" key={`second-${nextIndex}`} animate={{ y: 14, scale: .965 }} transition={{ duration: reduceMotion ? 0 : .45 }} aria-hidden="true">{renderItem(items[nextIndex], nextIndex, true)}</motion.div>}
+        <AnimatePresence initial={false} custom={direction} mode="sync">
+          <motion.div
+            className="swipe-stack__front"
+            key={activeIndex}
+            custom={direction}
+            initial={reduceMotion ? { opacity: 1 } : { opacity: 0, x: direction * 34, y: 8, rotate: direction * 2.5, scale: .975 }}
+            animate={{ opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, x: direction * -170, y: 12, rotate: direction * -9, scale: .94 }}
+            transition={{ type: "spring", stiffness: 260, damping: 27, mass: .8 }}
+            drag={total > 1 ? "x" : false}
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={.72}
+            onDragEnd={swipeAway}
+            whileHover={reduceMotion ? undefined : { y: -3, scale: 1.008 }}
+            whileTap={{ scale: .99 }}
+            aria-label={`${label} ${activeIndex + 1} of ${total}`}
           >
-            <span aria-hidden="true">‹</span>
-          </button>
-          <button
-            className="liquid-carousel__arrow liquid-carousel__arrow--next"
-            type="button"
-            onClick={() => swiperRef.current?.slideNext()}
-            aria-label={`Next ${label}`}
-          >
-            <span aria-hidden="true">›</span>
-          </button>
-
-          <div className="liquid-carousel__pagination" aria-label={`${label} position`}>
-            {items.map((_, index) => (
-              <button
-                key={index}
-                type="button"
-                className={index === activeIndex ? "is-active" : ""}
-                onClick={() => goTo(index)}
-                aria-label={`Show ${label} ${index + 1}`}
-                aria-current={index === activeIndex ? "true" : undefined}
-              />
-            ))}
-          </div>
-        </>
-      )}
-
-      <div className="liquid-carousel__count" aria-live="off">
-        {String(activeIndex + 1).padStart(2, "0")}
-        <span>/</span>
-        {String(items.length).padStart(2, "0")}
+            {renderItem(items[activeIndex], activeIndex, false)}
+          </motion.div>
+        </AnimatePresence>
       </div>
+
+      {total > 1 && <>
+        <button className="liquid-carousel__arrow liquid-carousel__arrow--prev" type="button" onClick={() => goTo(activeIndex - 1, -1)} aria-label={`Previous ${label}`}><span aria-hidden="true">‹</span></button>
+        <button className="liquid-carousel__arrow liquid-carousel__arrow--next" type="button" onClick={() => goTo(activeIndex + 1, 1)} aria-label={`Next ${label}`}><span aria-hidden="true">›</span></button>
+        <div className="liquid-carousel__pagination" aria-label={`${label} position`}>
+          {items.map((_, index) => <button key={index} type="button" className={index === activeIndex ? "is-active" : ""} onClick={() => goTo(index, index > activeIndex ? 1 : -1)} aria-label={`Show ${label} ${index + 1}`} aria-current={index === activeIndex ? "true" : undefined} />)}
+        </div>
+      </>}
+      <div className="liquid-carousel__count" aria-live="off">{String(activeIndex + 1).padStart(2, "0")}<span>/</span>{String(total).padStart(2, "0")}</div>
     </div>
   );
 }

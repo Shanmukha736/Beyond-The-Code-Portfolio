@@ -44,7 +44,7 @@ export function Contact({ onNotify }) {
         </Reveal>
 
         <Reveal className="section-header">
-          <div className="section-eyebrow">07 / 07</div>
+          
           <h2 id="contact-heading" className="section-heading">
             Let&apos;s Connect
           </h2>

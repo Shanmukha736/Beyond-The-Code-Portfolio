@@ -39,7 +39,6 @@ export function EnergyPath({
   sectionScrollRef,
   onSelectMilestone,
 }) {
-  const [hoveredId, setHoveredId] = useState(null);
   const [markerPoints, setMarkerPoints] = useState([]);
   const [isMobile, setIsMobile] = useState(
     typeof window !== "undefined" ? window.innerWidth <= 820 : false
@@ -51,7 +50,6 @@ export function EnergyPath({
   const orbRef = useRef(null);
   const milestoneElsRef = useRef([]);
   const progressRef = useRef(0);
-  const hoveredProgressRef = useRef(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 820px)");
@@ -112,20 +110,6 @@ export function EnergyPath({
     };
   }, []);
 
-  // Track hovered checkpoint smoothly
-  useEffect(() => {
-    if (!hoveredId) {
-      hoveredProgressRef.current = null;
-      return;
-    }
-    const targetCfg = MILESTONE_CONFIG.find((m) => m.id === hoveredId);
-    hoveredProgressRef.current = targetCfg
-      ? isMobile
-        ? targetCfg.mobileProgress
-        : targetCfg.desktopProgress
-      : null;
-  }, [hoveredId, isMobile]);
-
   // Single unified rAF loop driving:
   //   1. Progressive line drawing (strokeDashoffset)
   //   2. Luminous energy orb position (getPointAtLength)
@@ -149,10 +133,9 @@ export function EnergyPath({
     );
     const lastIdx = checkpointStops.length - 1;
 
+    // Orb progress is driven only by the active scroll position or a clicked
+    // checkpoint's resulting section navigation. Hovering never moves the orb.
     const getGoalProgress = () => {
-      if (hoveredProgressRef.current !== null) {
-        return hoveredProgressRef.current;
-      }
       const raw = sectionScrollRef?.current ?? 0;
       const clampedIdx = Math.max(0, Math.min(lastIdx, raw));
       const i = Math.floor(clampedIdx);
@@ -351,13 +334,11 @@ export function EnergyPath({
                   tabIndex={0}
                   aria-label={`${m.number} ${m.label}`}
                   onClick={() => {
-                    setHoveredId(null);
                     onSelectMilestone?.(m.id);
                   }}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      setHoveredId(null);
                       onSelectMilestone?.(m.id);
                     }
                   }}
@@ -388,10 +369,8 @@ export function EnergyPath({
                   }}
                   {...m}
                   onSelect={(id) => {
-                    setHoveredId(null);
                     onSelectMilestone?.(id);
                   }}
-                  onHoverChange={setHoveredId}
                 />
               ))}
         </g>
