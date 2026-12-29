@@ -34,18 +34,13 @@ export default function App() {
 
   const handleNavigate = useCallback(
     (targetId) => {
-      if (targetId === "resume") {
-        showNotice("Add your resume PDF URL in src/data/portfolioData.js.");
-        return;
-      }
-
       const section = document.getElementById(targetId);
       if (section) {
         lockActiveSection(targetId);
         section.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     },
-    [lockActiveSection, showNotice]
+    [lockActiveSection]
   );
 
   return (

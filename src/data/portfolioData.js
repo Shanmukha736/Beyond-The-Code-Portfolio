@@ -5,7 +5,7 @@ export const portfolioLinks = {
   leetcode: "https://leetcode.com/u/zg7LcYXWmW/",
   hackerrank: "https://www.hackerrank.com/profile/kl2400031111",
   codechef: "https://www.codechef.com/users/klu_2400031111",
-  resume: "",
+  resume: "/resume/resume.pdf",
 };
 
 export const heroContent = {

@@ -42,7 +42,7 @@ function ArrowDownIcon() {
 
 export function Hero({ onNavigate }) {
   const handleStartJourney = () => {
-    onNavigate?.("home");
+    onNavigate?.("projects");
   };
 
   const handleResume = (event) => {
