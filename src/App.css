@@ -1903,3 +1903,391 @@ body, button, input, textarea, a {
     padding-top: 2.5rem;
   }
 }
+
+
+/* CARD CONTROL SPACING REFINEMENT
+   Keep pagination and the item counter in their own row below the glass card. */
+.swipe-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 10px 0 8px;
+}
+.swipe-stack__stage {
+  min-height: clamp(480px, 54vh, 510px);
+  flex: 0 0 auto;
+}
+.swipe-stack__front > article,
+.swipe-stack__back article {
+  min-height: clamp(350px, 45vh, 430px);
+}
+.swipe-stack__control-row {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(68%, 590px);
+  min-height: 34px;
+  margin: 8px auto 0;
+}
+.swipe-stack .liquid-carousel__pagination {
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  transform: none;
+  margin: 0;
+}
+.swipe-stack .liquid-carousel__pagination button {
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+}
+.swipe-stack .liquid-carousel__pagination button.is-active {
+  flex-basis: 27px;
+  width: 27px;
+  height: 8px;
+}
+.swipe-stack .liquid-carousel__count {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  bottom: auto;
+  transform: translateY(-50%);
+  margin: 0;
+  white-space: nowrap;
+}
+.swipe-stack .liquid-carousel__arrow {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.achievement-showcase {
+  justify-content: flex-start;
+  padding-top: clamp(34px, 4.2vw, 52px);
+}
+.achievement-showcase__seal {
+  flex: 0 0 auto;
+  margin-bottom: clamp(24px, 3vw, 36px);
+}
+.achievement-showcase .project-showcase__meta {
+  margin-bottom: 10px;
+}
+.achievement-showcase h3 {
+  margin-top: 12px;
+}
+.achievement-showcase__date {
+  margin-top: auto;
+  padding-top: 24px;
+}
+@media (max-width: 820px) {
+  .swipe-stack {
+    padding: 4px 0 8px;
+  }
+  .swipe-stack__stage {
+    min-height: clamp(410px, 50vh, 455px);
+  }
+  .swipe-stack__control-row {
+    width: calc(100% - 76px);
+    min-height: 38px;
+    margin-top: 16px;
+  }
+  .swipe-stack .liquid-carousel__arrow {
+    top: 50%;
+    width: 40px;
+    height: 40px;
+    transform: translateY(-50%);
+  }
+  .swipe-stack .liquid-carousel__arrow--prev {
+    left: 0;
+  }
+  .swipe-stack .liquid-carousel__arrow--next {
+    right: 0;
+  }
+  .swipe-stack .liquid-carousel__count {
+    right: 0;
+    font-size: 9px;
+  }
+}
+
+
+/* BALANCED DETACHED CONTROLS — keep the indicators close to, but outside, the card. */
+.swipe-stack__stage {
+  min-height: clamp(480px, 54vh, 510px);
+}
+.swipe-stack__control-row {
+  min-height: 30px;
+  margin-top: 8px;
+}
+.achievement-showcase {
+  padding: 30px clamp(25px, 4vw, 40px);
+}
+.achievement-showcase__seal {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 20px;
+}
+.achievement-showcase h3 {
+  margin-top: 10px;
+}
+.achievement-showcase__date {
+  padding-top: 14px;
+}
+@media (max-width: 820px) {
+  .swipe-stack__stage {
+    min-height: clamp(410px, 50vh, 455px);
+  }
+  .swipe-stack__control-row {
+    margin-top: 8px;
+  }
+  .achievement-showcase {
+    padding: 25px;
+  }
+  .achievement-showcase__seal {
+    width: 58px;
+    height: 58px;
+    margin-bottom: 16px;
+  }
+}
+
+/* BEYOND THE CODE — visible liquid-glass morph stack (final overrides) */
+.swipe-stack { position:relative; width:100%; max-width:min(100%,900px); padding:10px 0 8px; isolation:isolate; }
+.swipe-stack__stage { position:relative; display:block; width:100%; min-height:clamp(470px,54vh,530px); perspective:1400px; transform-style:preserve-3d; overflow:visible; }
+.swipe-stack__front,.swipe-stack__back { position:absolute; top:0; left:0; right:0; width:min(68%,590px); margin-left:auto; margin-right:auto; transform-origin:50% 8%; }
+.swipe-stack__front { z-index:5; cursor:grab; touch-action:pan-y; }
+.swipe-stack__front:active { cursor:grabbing; }
+.swipe-stack__morph-shell { width:100%; transform-origin:center top; }
+.swipe-stack__back { z-index:2; overflow:hidden; border-radius:27px; pointer-events:none; }
+.swipe-stack__back--second { z-index:3; clip-path:inset(0 0 calc(100% - 34px) 0 round 26px); filter:brightness(.8) saturate(.8); }
+.swipe-stack__back--third { z-index:2; clip-path:inset(0 0 calc(100% - 24px) 0 round 26px); filter:brightness(.62) saturate(.65); }
+.swipe-stack__front > .swipe-stack__morph-shell > article { width:100%; min-height:clamp(350px,45vh,430px); background:radial-gradient(ellipse at 18% 0%,rgba(255,255,255,.17),transparent 43%),linear-gradient(145deg,rgba(255,255,255,.13),rgba(150,162,180,.05) 42%,rgba(255,255,255,.07)),rgba(9,12,17,.97); -webkit-backdrop-filter:blur(30px) saturate(150%); backdrop-filter:blur(30px) saturate(150%); box-shadow:0 30px 85px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.27),inset 0 -1px 0 rgba(255,255,255,.08),0 0 38px rgba(230,239,255,.07); transition:border-color .35s ease,box-shadow .35s ease,background .35s ease; }
+.swipe-stack__front:hover > .swipe-stack__morph-shell > article,.swipe-stack__front:focus-within > .swipe-stack__morph-shell > article { border-color:rgba(255,255,255,.48); box-shadow:0 34px 90px rgba(0,0,0,.62),inset 0 1px 0 rgba(255,255,255,.3),0 0 46px rgba(230,239,255,.11); }
+.swipe-stack__back article { width:100%; min-height:clamp(350px,45vh,430px); }
+.swipe-stack .liquid-carousel__arrow { top:44%; }
+.swipe-stack__control-row { position:relative; z-index:6; display:flex; align-items:center; justify-content:center; width:min(68%,590px); min-height:32px; margin:8px auto 0; }
+.swipe-stack .liquid-carousel__pagination { position:static; display:flex; align-items:center; justify-content:center; gap:11px; transform:none; margin:0; }
+.swipe-stack .liquid-carousel__pagination button { flex:0 0 8px; width:8px; height:8px; }
+.swipe-stack .liquid-carousel__pagination button.is-active { flex-basis:27px; width:27px; height:8px; }
+.swipe-stack .liquid-carousel__count { position:absolute; right:0; top:50%; bottom:auto; transform:translateY(-50%); white-space:nowrap; }
+@media (max-width:820px) {
+ .swipe-stack { padding:4px 0 8px; }
+ .swipe-stack__stage { min-height:clamp(430px,52vh,490px); }
+ .swipe-stack__front,.swipe-stack__back { width:calc(100% - 76px); }
+ .swipe-stack__front > .swipe-stack__morph-shell > article,.swipe-stack__back article { min-height:350px; }
+ .swipe-stack__back--second { clip-path:inset(0 0 calc(100% - 28px) 0 round 22px); }
+ .swipe-stack__back--third { clip-path:inset(0 0 calc(100% - 19px) 0 round 22px); }
+ .swipe-stack .liquid-carousel__arrow { top:50%; width:40px; height:40px; transform:translateY(-50%); }
+ .swipe-stack .liquid-carousel__arrow--prev { left:0; }
+ .swipe-stack .liquid-carousel__arrow--next { right:0; }
+ .swipe-stack__control-row { width:calc(100% - 76px); margin-top:8px; }
+}
+@media (prefers-reduced-motion:reduce) { .swipe-stack__front,.swipe-stack__morph-shell { transition:none!important; } }
+
+
+/* =========================================
+   SECTION-SPECIFIC SWIPE STACK GEOMETRY
+   Each section gets its own stage/card/control measurements.
+   Shared behavior and visual styling remain in the base rules above.
+========================================= */
+.swipe-stack--about {
+  --stack-stage-height: clamp(440px, 51vh, 500px);
+  --stack-card-height: clamp(350px, 43vh, 415px);
+  --stack-control-width: min(68%, 570px);
+  --stack-control-gap: 10px;
+  --stack-control-offset: 9px;
+  --stack-arrow-top: 44%;
+}
+.swipe-stack--skills {
+  --stack-stage-height: clamp(455px, 53vh, 515px);
+  --stack-card-height: clamp(360px, 45vh, 430px);
+  --stack-control-width: min(70%, 590px);
+  --stack-control-gap: 11px;
+  --stack-control-offset: 8px;
+  --stack-arrow-top: 45%;
+}
+.swipe-stack--projects {
+  --stack-stage-height: clamp(470px, 55vh, 535px);
+  --stack-card-height: clamp(375px, 47vh, 450px);
+  --stack-control-width: min(72%, 610px);
+  --stack-control-gap: 12px;
+  --stack-control-offset: 10px;
+  --stack-arrow-top: 43%;
+}
+.swipe-stack--experience {
+  --stack-stage-height: clamp(455px, 53vh, 520px);
+  --stack-card-height: clamp(365px, 46vh, 440px);
+  --stack-control-width: min(70%, 590px);
+  --stack-control-gap: 10px;
+  --stack-control-offset: 9px;
+  --stack-arrow-top: 44%;
+}
+.swipe-stack--achievements {
+  --stack-stage-height: clamp(430px, 50vh, 485px);
+  --stack-card-height: clamp(345px, 42vh, 405px);
+  --stack-control-width: min(66%, 550px);
+  --stack-control-gap: 10px;
+  --stack-control-offset: 12px;
+  --stack-arrow-top: 43%;
+}
+
+/* Apply each section's geometry without changing the shared carousel markup. */
+.swipe-stack[class*="swipe-stack--"] .swipe-stack__stage {
+  min-height: var(--stack-stage-height, clamp(470px, 54vh, 530px));
+}
+.swipe-stack[class*="swipe-stack--"] .swipe-stack__front > .swipe-stack__morph-shell > article,
+.swipe-stack[class*="swipe-stack--"] .swipe-stack__back article {
+  min-height: var(--stack-card-height, clamp(350px, 45vh, 430px));
+}
+.swipe-stack[class*="swipe-stack--"] .swipe-stack__control-row {
+  width: var(--stack-control-width, min(68%, 590px));
+  gap: var(--stack-control-gap, 11px);
+  margin-top: var(--stack-control-offset, 8px);
+}
+.swipe-stack[class*="swipe-stack--"] .liquid-carousel__arrow {
+  top: var(--stack-arrow-top, 44%);
+}
+
+@media (max-width: 820px) {
+  .swipe-stack--about,
+  .swipe-stack--skills,
+  .swipe-stack--projects,
+  .swipe-stack--experience,
+  .swipe-stack--achievements {
+    --stack-stage-height: 430px;
+    --stack-card-height: 350px;
+    --stack-control-width: calc(100% - 76px);
+    --stack-control-offset: 12px;
+    --stack-arrow-top: 50%;
+  }
+  .swipe-stack--projects { --stack-stage-height: 450px; --stack-card-height: 365px; }
+  .swipe-stack--achievements { --stack-stage-height: 415px; --stack-card-height: 340px; }
+}
+/*
+  Final structural fix for variable-height carousel cards.
+  The active card now participates in normal layout flow, so the stage
+  measures its real rendered height instead of relying on a guessed vh value.
+  The two preview cards remain absolutely layered behind it.
+*/
+.swipe-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  padding: 10px 0 8px !important;
+}
+
+.swipe-stack__stage {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+/* The active card establishes the stage's intrinsic height. */
+.swipe-stack__front {
+  position: relative !important;
+  inset: auto !important;
+  display: block;
+  width: min(68%, 590px) !important;
+  margin: 0 auto !important;
+  z-index: 5;
+}
+
+/* Preview cards stay layered, but never contribute a competing fixed height. */
+.swipe-stack__back {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: min(68%, 590px) !important;
+  margin: 0 auto !important;
+}
+
+.swipe-stack__front > .swipe-stack__morph-shell,
+.swipe-stack__front > .swipe-stack__morph-shell > article {
+  width: 100%;
+}
+
+.swipe-stack__front > .swipe-stack__morph-shell > article {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+.swipe-stack__back article {
+  min-height: 0 !important;
+}
+
+/* Controls are ordinary flow content: always after the actual card bottom. */
+.swipe-stack__control-row {
+  position: relative !important;
+  inset: auto !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: min(68%, 590px) !important;
+  min-height: 30px;
+  margin: 10px auto 0 !important;
+  z-index: 6;
+}
+
+.swipe-stack .liquid-carousel__pagination {
+  position: static !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin: 0;
+  transform: none !important;
+}
+
+.swipe-stack .liquid-carousel__count {
+  position: absolute !important;
+  top: 50% !important;
+  right: 0 !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Keep the arrows beside the active card, not beside the control row. */
+.swipe-stack .liquid-carousel__arrow {
+  top: 44% !important;
+  transform: translateY(-50%);
+}
+
+/* Section-specific width tuning only; vertical placement is content-driven. */
+.swipe-stack--about { --stack-controls-width: min(68%, 590px); }
+.swipe-stack--skills { --stack-controls-width: min(68%, 590px); }
+.swipe-stack--projects { --stack-controls-width: min(72%, 610px); }
+.swipe-stack--experience { --stack-controls-width: min(70%, 600px); }
+.swipe-stack--achievements { --stack-controls-width: min(68%, 590px); }
+
+.swipe-stack[class*="swipe-stack--"] .swipe-stack__control-row {
+  width: var(--stack-controls-width, min(68%, 590px)) !important;
+}
+
+@media (max-width: 820px) {
+  .swipe-stack { padding: 4px 0 8px !important; }
+  .swipe-stack__front,
+  .swipe-stack__back {
+    width: calc(100% - 76px) !important;
+  }
+  .swipe-stack__control-row {
+    width: calc(100% - 76px) !important;
+    margin-top: 10px !important;
+  }
+  .swipe-stack[class*="swipe-stack--"] .swipe-stack__control-row {
+    width: calc(100% - 76px) !important;
+  }
+  .swipe-stack .liquid-carousel__arrow {
+    top: 45% !important;
+    width: 40px;
+    height: 40px;
+  }
+}

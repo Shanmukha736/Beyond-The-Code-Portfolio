@@ -6,7 +6,7 @@ export function Projects() {
   return <section id="projects" className="portfolio-section" aria-labelledby="projects-heading">
     <div className="portfolio-section__inner">
       <Reveal className="section-header"><h2 id="projects-heading" className="section-heading">Selected Works</h2><div className="section-rule" aria-hidden="true" /></Reveal>
-      <ContentCarousel items={projects} label="project" renderItem={(project, idx, preview) => <article className={`liquid-glass-card project-showcase ${preview ? "is-preview" : ""}`}>
+      <ContentCarousel section="projects" items={projects} label="project" renderItem={(project, idx, preview) => <article className={`liquid-glass-card project-showcase ${preview ? "is-preview" : ""}`}>
         <div className="liquid-glass-card__shine" aria-hidden="true" />
         <div className="project-showcase__top"><span className="project-showcase__index">{String(idx + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}</span>{!preview && (project.github || project.live) && <a className="project-showcase__external" href={project.live || project.github} target="_blank" rel="noreferrer" aria-label="Open project">↗</a>}</div>
         <div className="project-showcase__content"><div className="project-showcase__meta">{project.category || (project.featured ? "FEATURED PROJECT" : "SELECTED PROJECT")}</div><h3>{project.title}</h3><p>{project.description}</p><div className="project-showcase__stack">{project.stack.map((tech) => <span key={tech}>{tech}</span>)}</div></div>

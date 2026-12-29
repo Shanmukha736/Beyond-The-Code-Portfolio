@@ -9,15 +9,27 @@ export function useActiveSection(sectionIds) {
   const [activeId, setActiveId] = useState(sectionIds[0] || "home");
   const sectionScrollRef = useRef(0);
   const lockRef = useRef(false);
+  const lockedTargetIndexRef = useRef(null);
   const lockTimerRef = useRef(null);
 
   const clearNavigationLock = useCallback(() => {
     lockRef.current = false;
+    lockedTargetIndexRef.current = null;
     if (lockTimerRef.current) {
       clearTimeout(lockTimerRef.current);
       lockTimerRef.current = null;
     }
   }, []);
+
+  const finishNavigation = useCallback(() => {
+    // Keep the orb exactly on the clicked checkpoint after smooth scrolling.
+    // Do not immediately remap the browser's final scrollY: scrollIntoView
+    // can settle a few pixels away from the measured section top.
+    if (lockedTargetIndexRef.current !== null) {
+      sectionScrollRef.current = lockedTargetIndexRef.current;
+    }
+    clearNavigationLock();
+  }, [clearNavigationLock]);
 
   const lockActiveSection = useCallback((targetId) => {
     const targetIndex = sectionIds.indexOf(targetId);
@@ -27,18 +39,18 @@ export function useActiveSection(sectionIds) {
     // position will take over as soon as smooth scrolling begins.
     if (targetIndex >= 0) {
       sectionScrollRef.current = targetIndex;
+      lockedTargetIndexRef.current = targetIndex;
     }
 
     lockRef.current = true;
     if (lockTimerRef.current) clearTimeout(lockTimerRef.current);
     // Fallback for browsers that do not dispatch scrollend.
     lockTimerRef.current = setTimeout(() => {
-      lockRef.current = false;
-      lockTimerRef.current = null;
+      finishNavigation();
     }, 1800);
-  }, []);
+  }, [finishNavigation]);
 
-  useEffect(() => () => clearNavigationLock(), [clearNavigationLock]);
+  useEffect(() => () => finishNavigation(), [finishNavigation]);
 
   useEffect(() => {
     const elements = sectionIds
@@ -104,6 +116,12 @@ export function useActiveSection(sectionIds) {
 
     const updateProgress = () => {
       rafId = 0;
+
+      // During checkpoint-triggered smooth navigation, preserve the target
+      // index set by lockActiveSection. Reading the old/intermediate scrollY
+      // here would briefly pull the orb away from the clicked checkpoint.
+      if (lockRef.current) return;
+
       if (!sectionStops.length) measureStops();
       const y = window.scrollY;
       const last = sectionStops.length - 1;
@@ -142,8 +160,11 @@ export function useActiveSection(sectionIds) {
     };
 
     const onScrollEnd = () => {
-      clearNavigationLock();
-      updateProgress();
+      if (lockRef.current) {
+        finishNavigation();
+      } else {
+        updateProgress();
+      }
     };
 
     const onResize = () => {
@@ -185,7 +206,7 @@ export function useActiveSection(sectionIds) {
       window.removeEventListener("wheel", interruptProgrammaticScroll);
       window.removeEventListener("touchstart", interruptProgrammaticScroll);
     };
-  }, [sectionIds, clearNavigationLock]);
+  }, [sectionIds, clearNavigationLock, finishNavigation]);
 
   const activeIndex = Math.max(0, sectionIds.indexOf(activeId));
   return { activeId, activeIndex, sectionScrollRef, lockActiveSection };
