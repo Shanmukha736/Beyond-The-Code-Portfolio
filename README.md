@@ -1,105 +1,91 @@
 # ◈ BEYOND THE CODE
 
-### `SALAGRAMA SHANMUKHA CHINTAMANI SHARMA`
+### SALAGRAMA SHANMUKHA CHINTAMANI SHARMA
 
-\<p align="center">   \<strong>BEYOND THE CODE.\</strong>\<br/>   \<em>Where engineering meets imagination.\</em> \</p>
-
-\<p align="center">   \<a href="[https://beyondthecode-eta.vercel.app/](https://beyondthecode-eta.vercel.app/)">LIVE EXPERIENCE ↗\</a>   \&nbsp; · \&nbsp;   \<a href="[https://github.com/Shanmukha736](https://github.com/Shanmukha736)">GITHUB ↗\</a>   \&nbsp; · \&nbsp;   \<a href="[https://www.linkedin.com/in/salagrama-shanmukh-chintamani-sharma-6a1750337/](https://www.linkedin.com/in/salagrama-shanmukh-chintamani-sharma-6a1750337/)">LINKEDIN ↗\</a> \</p>
-
----
+**Beyond The Code. Where engineering meets imagination.**
 
 \<p align="center">
-&#x20; \<strong>NOT JUST ANOTHER PORTFOLIO.\</strong>\<br/>
-&#x20; A digital experience built to express the intersection of creativity, technology, and engineering.
+
+[**EXPLORE THE LIVE PORTFOLIO ↗**](https://beyondthecode-eta.vercel.app)
+
 \</p>
 
 ---
 
-## ◉ THE EXPERIENCE
+## THE DIGITAL EXPERIENCE
 
-**Beyond The Code** is my personal developer portfolio — designed as an immersive journey rather than a conventional collection of web pages.
 
-Inspired by cinematic minimalism, futuristic interfaces, and fluid motion, the experience brings together a monochromatic visual language, elegant typography, luminous interactions, and a continuous energy pathway that connects every chapter of my journey.
 
-Every interaction has a purpose. Every transition tells a story.
+**Not just another portfolio. An immersive journey through creativity, technology and engineering.**
 
-> The code is only the beginning. The possibilities go beyond it.
+Beyond The Code is my personal developer portfolio, designed around cinematic minimalism, futuristic interfaces and fluid interactions.
 
-## ◈ THE VISUAL LANGUAGE
+Its defining feature is a continuous S-shaped energy pathway connecting seven sections through a luminous, scroll-responsive navigation experience.
 
-| Element     | Design Direction                 |
-| ----------- | -------------------------------- |
-| Atmosphere  | Cinematic · Minimal · Futuristic |
-| Palette     | Obsidian Black · Silver · White  |
-| Typography  | Editorial and expressive         |
-| Interface   | Liquid Glass · Layered Surfaces  |
-| Navigation  | Continuous S-shaped Energy Path  |
-| Interaction | Motion-driven · Scroll-linked    |
-| Themes      | Dark Mode · Light Mode           |
+## ◈ DESIGN & INTERACTION
 
-## ✦ WHAT'S INSIDE
+| Feature         | Implementation                     |
+| --------------- | ---------------------------------- |
+| Visual identity | Cinematic monochrome               |
+| Background      | Deep obsidian black                |
+| Navigation      | Custom S-shaped energy pathway     |
+| Interactions    | Scroll-linked animations           |
+| Interface       | Liquid glass and layered cards     |
+| Theme           | Dark and light modes               |
+| Content         | Interactive stacked-card carousels |
+| Layout          | Responsive design                  |
 
-- **Home** — An immersive introduction with a clear personal identity.
-- **About** — My background, education, and journey in technology.
-- **Skills** — Technologies and tools across software engineering and AI/ML.
-- **Projects** — A curated collection of selected engineering work.
-- **Experience** — Professional and virtual internship experience.
-- **Achievements** — Certifications, credentials, and milestones.
-- **Contact** — A direct connection for opportunities and collaboration.
+## ✦ EXPLORE THE JOURNEY
 
-### THE SIGNATURE INTERACTION
-
-The defining feature is a custom, winding S-shaped energy pathway with seven checkpoints.
-
-As visitors move through the portfolio, the glowing energy orb follows their journey, connecting each section through a unified navigation experience.
-
-Other interactive details include:
-
-- Scroll-linked animations and transitions.
-- Glassmorphism-inspired stacked card interfaces.
-- Interactive project and content carousels.
-- Animated theme switching.
-- Responsive layouts for different screen sizes.
+| Section           | Experience                         |
+| ----------------- | ---------------------------------- |
+| 01 — Home         | Introduction and personal identity |
+| 02 — About        | Education and background           |
+| 03 — Skills       | Technical expertise                |
+| 04 — Projects     | Selected engineering work          |
+| 05 — Experience   | Internship experience              |
+| 06 — Achievements | Certifications and milestones      |
+| 07 — Contact      | Professional connections           |
 
 ## ⬡ SELECTED WORKS
 
-### 01 — PayVault
+### 01. PayVault
 
 **Wallet Management System**
 
-A microservices-based wallet platform featuring authentication, wallet, transaction, and ledger services.
+A microservices-based wallet platform featuring authentication, wallet, transaction and ledger services.
 
 `Java` `Spring Boot` `Spring Cloud` `REST APIs` `Maven`
 
-### 02 — AddValue
+### 02. AddValue
 
 **Home Value Improvement Recommendation System**
 
-A full-stack recommendation platform developed to provide home improvement recommendations.
+A full-stack recommendation platform developed using React, Java and MySQL.
 
 `React` `Java` `MySQL` `Maven`
 
-### 03 — Beyond The Code
+### 03. Beyond The Code
 
 **Interactive Developer Portfolio**
 
-A component-based portfolio featuring custom energy-path navigation, scroll-linked interactions, animations, and glassmorphism styling.
+A component-based portfolio featuring custom energy-path navigation, scroll-linked interactions, animations and glassmorphism.
 
 `React.js` `Vite` `JavaScript` `HTML5` `CSS3`
 
-### 04 — NutriLabel AI
+### 04. NutriLabel AI
 
 **Nutrition and Recipe Recommendation**
 
-A personalized nutrition and recipe recommendation platform built with AI and translation API integrations.
+A personalized nutrition and recipe recommendation platform integrating AI and translation APIs.
 
 `React` `Python` `FastAPI` `MySQL`
 
-### 05 — Customer Churn Prediction & Analytics
+### 05. Customer Churn Prediction & Analytics
 
 **Machine Learning**
 
-Analyzed 7,043 IBM Telco customer records, developed preprocessing pipelines, and evaluated machine learning models for customer churn prediction.
+Analyzed 7,043 IBM Telco customer records, developed preprocessing pipelines and evaluated machine learning models for churn prediction.
 
 `Python` `Scikit-learn` `Pandas` `NumPy` `Joblib`
 
@@ -107,36 +93,56 @@ Analyzed 7,043 IBM Telco customer records, developed preprocessing pipelines, an
 
 ## ⌘ TECHNOLOGY STACK
 
-### Languages
+### PROGRAMMING LANGUAGES
 
+\<p align="left">
+\<img src="[https://img.shields.io/badge/Java-111111?style=for-the-badge&logo=openjdk&logoColor=FFFFFF](https://img.shields.io/badge/Java-111111?style=for-the-badge\&logo=openjdk\&logoColor=FFFFFF)" />
+\<img src="[https://img.shields.io/badge/Python-111111?style=for-the-badge&logo=python&logoColor=FFFFFF](https://img.shields.io/badge/Python-111111?style=for-the-badge\&logo=python\&logoColor=FFFFFF)" />
+\<img src="[https://img.shields.io/badge/C-111111?style=for-the-badge&logo=c&logoColor=FFFFFF](https://img.shields.io/badge/C-111111?style=for-the-badge\&logo=c\&logoColor=FFFFFF)" />
+\<img src="[https://img.shields.io/badge/C%2B%2B-111111?style=for-the-badge&logo=cplusplus&logoColor=FFFFFF](https://img.shields.io/badge/C%2B%2B-111111?style=for-the-badge\&logo=cplusplus\&logoColor=FFFFFF)" />
+\<img src="[https://img.shields.io/badge/JavaScript-111111?style=for-the-badge&logo=javascript&logoColor=FFFFFF](https://img.shields.io/badge/JavaScript-111111?style=for-the-badge\&logo=javascript\&logoColor=FFFFFF)" />
+\<img src="[https://img.shields.io/badge/SQL-111111?style=for-the-badge&logo=postgresql&logoColor=FFFFFF](https://img.shields.io/badge/SQL-111111?style=for-the-badge\&logo=postgresql\&logoColor=FFFFFF)" />
+\</p>
 
+### FRONTEND DEVELOPMENT
 
+\<p align="left">
+\<img src="[https://img.shields.io/badge/React.js-111111?style=for-the-badge&logo=react&logoColor=FFFFFF](https://img.shields.io/badge/React.js-111111?style=for-the-badge\&logo=react\&logoColor=FFFFFF)" />
+\<img src="[https://img.shields.io/badge/Vite-111111?style=for-the-badge&logo=vite&logoColor=FFFFFF](https://img.shields.io/badge/Vite-111111?style=for-the-badge\&logo=vite\&logoColor=FFFFFF)" />
+\<img src="[https://img.shields.io/badge/HTML5-111111?style=for-the-badge&logo=html5&logoColor=FFFFFF](https://img.shields.io/badge/HTML5-111111?style=for-the-badge\&logo=html5\&logoColor=FFFFFF)" />
+\<img src="[https://img.shields.io/badge/CSS3-111111?style=for-the-badge&logo=css3&logoColor=FFFFFF](https://img.shields.io/badge/CSS3-111111?style=for-the-badge\&logo=css3\&logoColor=FFFFFF)" />
+\</p>
 
+### BACKEND DEVELOPMENT
 
-\
+\<p align="left">
+\<img src="[https://img.shields.io/badge/Spring_Boot-111111?style=for-the-badge&logo=springboot&logoColor=FFFFFF](https://img.shields.io/badge/Spring_Boot-111111?style=for-the-badge\&logo=springboot\&logoColor=FFFFFF)" />
+\<img src="[https://img.shields.io/badge/Spring_Cloud-111111?style=for-the-badge&logo=spring&logoColor=FFFFFF](https://img.shields.io/badge/Spring_Cloud-111111?style=for-the-badge\&logo=spring\&logoColor=FFFFFF)" />
+\<img src="[https://img.shields.io/badge/FastAPI-111111?style=for-the-badge&logo=fastapi&logoColor=FFFFFF](https://img.shields.io/badge/FastAPI-111111?style=for-the-badge\&logo=fastapi\&logoColor=FFFFFF)" />
+\<img src="[https://img.shields.io/badge/REST_APIs-111111?style=for-the-badge&logo=fastapi&logoColor=FFFFFF](https://img.shields.io/badge/REST_APIs-111111?style=for-the-badge\&logo=fastapi\&logoColor=FFFFFF)" />
+\<img src="[https://img.shields.io/badge/Microservices-111111?style=for-the-badge&logo=spring&logoColor=FFFFFF](https://img.shields.io/badge/Microservices-111111?style=for-the-badge\&logo=spring\&logoColor=FFFFFF)" />
+\</p>
 
+### DATABASES
 
-### Frontend
+\<p align="left">
+\<img src="[https://img.shields.io/badge/MySQL-111111?style=for-the-badge&logo=mysql&logoColor=FFFFFF](https://img.shields.io/badge/MySQL-111111?style=for-the-badge\&logo=mysql\&logoColor=FFFFFF)" />
+\<img src="[https://img.shields.io/badge/PostgreSQL-111111?style=for-the-badge&logo=postgresql&logoColor=FFFFFF](https://img.shields.io/badge/PostgreSQL-111111?style=for-the-badge\&logo=postgresql\&logoColor=FFFFFF)" />
+\</p>
 
+### AI / ML & DATA ANALYSIS
 
+\<p align="left">
+\<img src="[https://img.shields.io/badge/NumPy-111111?style=for-the-badge&logo=numpy&logoColor=FFFFFF](https://img.shields.io/badge/NumPy-111111?style=for-the-badge\&logo=numpy\&logoColor=FFFFFF)" />
+\<img src="[https://img.shields.io/badge/Pandas-111111?style=for-the-badge&logo=pandas&logoColor=FFFFFF](https://img.shields.io/badge/Pandas-111111?style=for-the-badge\&logo=pandas\&logoColor=FFFFFF)" />
+\<img src="[https://img.shields.io/badge/Scikit--learn-111111?style=for-the-badge&logo=scikitlearn&logoColor=FFFFFF](https://img.shields.io/badge/Scikit--learn-111111?style=for-the-badge\&logo=scikitlearn\&logoColor=FFFFFF)" />
+\<img src="[https://img.shields.io/badge/Matplotlib-111111?style=for-the-badge&logo=python&logoColor=FFFFFF](https://img.shields.io/badge/Matplotlib-111111?style=for-the-badge\&logo=python\&logoColor=FFFFFF)" />
+\<img src="[https://img.shields.io/badge/Seaborn-111111?style=for-the-badge&logo=python&logoColor=FFFFFF](https://img.shields.io/badge/Seaborn-111111?style=for-the-badge\&logo=python\&logoColor=FFFFFF)" />
+\</p>
 
-\
+### DEVELOPER TOOLS
 
-
-### Backend & Databases
-
-
-
-
-\
-
-
-### AI / ML & Tools
-
-
-
-\
-
+\<p align="left"> \<img src="[https://img.shields.io/badge/Git-111111?style=for-the-badge&logo=git&logoColor=FFFFFF](https://img.shields.io/badge/Git-111111?style=for-the-badge\&logo=git\&logoColor=FFFFFF)" /> \<img src="[https://img.shields.io/badge/GitHub-111111?style=for-the-badge&logo=github&logoColor=FFFFFF](https://img.shields.io/badge/GitHub-111111?style=for-the-badge\&logo=github\&logoColor=FFFFFF)" /> \<img src="[https://img.shields.io/badge/Maven-111111?style=for-the-badge&logo=apachemaven&logoColor=FFFFFF](https://img.shields.io/badge/Maven-111111?style=for-the-badge\&logo=apachemaven\&logoColor=FFFFFF)" /> \<img src="[https://img.shields.io/badge/VS_Code-111111?style=for-the-badge&logo=visualstudiocode&logoColor=FFFFFF](https://img.shields.io/badge/VS_Code-111111?style=for-the-badge\&logo=visualstudiocode\&logoColor=FFFFFF)" /> \<img src="[https://img.shields.io/badge/Google_Colab-111111?style=for-the-badge&logo=googlecolab&logoColor=FFFFFF](https://img.shields.io/badge/Google_Colab-111111?style=for-the-badge\&logo=googlecolab\&logoColor=FFFFFF)" /> \<img src="[https://img.shields.io/badge/Spring_Tools_Suite-111111?style=for-the-badge&logo=spring&logoColor=FFFFFF](https://img.shields.io/badge/Spring_Tools_Suite-111111?style=for-the-badge\&logo=spring\&logoColor=FFFFFF)" /> \</p>
 
 ---
 
@@ -146,24 +152,23 @@ Analyzed 7,043 IBM Telco customer records, developed preprocessing pipelines, an
 
 Computer Science and Engineering undergraduate at KL University, Vijayawada.
 
-- 🎓 B.Tech — Computer Science and Engineering
-- 📊 CGPA — 9.42
-- 💻 Interests — Backend Engineering, Full-Stack Development, AI/ML
-- 🌏 Languages — English, Hindi, Telugu, Japanese
+- **Degree:** B.Tech — Computer Science and Engineering
+- **CGPA:** 9.42
+- **Interests:** Backend Engineering, Full-Stack Development, AI/ML
+- **Languages:** English, Hindi, Telugu, Japanese
 
-I enjoy exploring how technology works beneath the surface, building practical applications, and turning complex ideas into meaningful digital experiences.
+Interested in building reliable software, exploring emerging technologies and transforming ideas into practical digital experiences.
 
 ## ⬡ CONNECT
 
-\<p align="center">   \<a href="mailto\:sshanmukh2112\@gmail.com">EMAIL\</a> ·   \<a href="[https://github.com/Shanmukha736](https://github.com/Shanmukha736)">GITHUB\</a> ·   \<a href="[https://www.linkedin.com/in/salagrama-shanmukh-chintamani-sharma-6a1750337/](https://www.linkedin.com/in/salagrama-shanmukh-chintamani-sharma-6a1750337/)">LINKEDIN\</a> ·   \<a href="[https://leetcode.com/u/zg7LcYXWmW/](https://leetcode.com/u/zg7LcYXWmW/)">LEETCODE\</a> ·   \<a href="[https://www.codechef.com/users/klu_2400031111](https://www.codechef.com/users/klu_2400031111)">CODECHEF\</a> ·   \<a href="[https://www.hackerrank.com/profile/kl2400031111](https://www.hackerrank.com/profile/kl2400031111)">HACKERRANK\</a> \</p>
+\<p align="left"> \<a href="[https://github.com/Shanmukha736](https://github.com/Shanmukha736)">\<img src="[https://img.shields.io/badge/GitHub-111111?style=for-the-badge&logo=github&logoColor=FFFFFF](https://img.shields.io/badge/GitHub-111111?style=for-the-badge\&logo=github\&logoColor=FFFFFF)" />\</a> \<a href="[https://www.linkedin.com/in/salagrama-shanmukh-chintamani-sharma-6a1750337/](https://www.linkedin.com/in/salagrama-shanmukh-chintamani-sharma-6a1750337/)">\<img src="[https://img.shields.io/badge/LinkedIn-111111?style=for-the-badge&logo=linkedin&logoColor=FFFFFF](https://img.shields.io/badge/LinkedIn-111111?style=for-the-badge\&logo=linkedin\&logoColor=FFFFFF)" />\</a> \<a href="[https://leetcode.com/u/zg7LcYXWmW/](https://leetcode.com/u/zg7LcYXWmW/)">\<img src="[https://img.shields.io/badge/LeetCode-111111?style=for-the-badge&logo=leetcode&logoColor=FFFFFF](https://img.shields.io/badge/LeetCode-111111?style=for-the-badge\&logo=leetcode\&logoColor=FFFFFF)" />\</a> \<a href="[https://www.codechef.com/users/klu_2400031111](https://www.codechef.com/users/klu_2400031111)">\<img src="[https://img.shields.io/badge/CodeChef-111111?style=for-the-badge&logo=codechef&logoColor=FFFFFF](https://img.shields.io/badge/CodeChef-111111?style=for-the-badge\&logo=codechef\&logoColor=FFFFFF)" />\</a> \<a href="[https://www.hackerrank.com/profile/kl2400031111](https://www.hackerrank.com/profile/kl2400031111)">\<img src="[https://img.shields.io/badge/HackerRank-111111?style=for-the-badge&logo=hackerrank&logoColor=FFFFFF](https://img.shields.io/badge/HackerRank-111111?style=for-the-badge\&logo=hackerrank\&logoColor=FFFFFF)" />\</a> \<a href="mailto\:sshanmukh2112\@gmail.com">\<img src="[https://img.shields.io/badge/Email-111111?style=for-the-badge&logo=gmail&logoColor=FFFFFF](https://img.shields.io/badge/Email-111111?style=for-the-badge\&logo=gmail\&logoColor=FFFFFF)" />\</a> \</p>
 
 ---
 
 \<p align="center">
-&#x20; \<strong>BEYOND THE CODE.\</strong>\<br/>
-&#x20; \<em>Think deeper. Build further. Go beyond.\</em>
-\</p>
 
-\<p align="center">
-&#x20; \<sub>Designed and developed with curiosity, precision, and a passion for engineering.\</sub>
+**BEYOND THE CODE.**
+
+*Think deeper. Build further. Go beyond.*
+
 \</p>
