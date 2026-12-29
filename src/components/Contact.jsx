@@ -118,6 +118,27 @@ export function Contact({ onNotify }) {
               )}
             </div>
           </div>
+
+          <div className="contact-links">
+            <div className="contact-link-item">
+              <span className="contact-link-label">CodeChef</span>
+              <a href={portfolioLinks.codechef} className="editorial-link" target="_blank" rel="noreferrer">
+                3-Star · Rating 1638 ↗
+              </a>
+            </div>
+            <div className="contact-link-item">
+              <span className="contact-link-label">LeetCode</span>
+              <a href={portfolioLinks.leetcode} className="editorial-link" target="_blank" rel="noreferrer">
+                View Profile ↗
+              </a>
+            </div>
+            <div className="contact-link-item">
+              <span className="contact-link-label">HackerRank</span>
+              <a href={portfolioLinks.hackerrank} className="editorial-link" target="_blank" rel="noreferrer">
+                View Profile ↗
+              </a>
+            </div>
+          </div>
         </Reveal>
       </div>
     </section>
