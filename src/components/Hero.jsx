@@ -55,6 +55,14 @@ export function Hero({ onNavigate }) {
   return (
     <section id="home" className="hero" aria-label="Beyond The Code introduction">
       <div className="hero__atmosphere" aria-hidden="true" />
+      <div className="hero__identity reveal-hero-1">
+  <span className="hero__identity-name">
+    SALAGRAMA SHANMUKHA
+    <br />
+    CHINTAMANI SHARMA
+  </span>
+
+</div>
 
       <div className="hero__content">
         <div className="hero__badge reveal-hero-1">{heroContent.badge}</div>

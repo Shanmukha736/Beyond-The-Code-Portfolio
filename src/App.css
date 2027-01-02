@@ -2291,3 +2291,24 @@ body, button, input, textarea, a {
     height: 40px;
   }
 }
+
+
+
+/* Hero developer identity */
+
+@media (max-width: 600px) {
+  .hero__identity {
+    top: 24px;
+    left: 22px;
+  }
+
+  .hero__identity-name {
+    font-size: 10px;
+    letter-spacing: 0.11em;
+  }
+
+  .hero__identity-role {
+    font-size: 8px;
+  }
+}
+
